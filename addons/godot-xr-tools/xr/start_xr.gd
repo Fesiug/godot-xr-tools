@@ -322,10 +322,10 @@ func _set_xr_frame_rate() -> void:
 			xr_frame_rate = rate
 
 	# Pick a physics rate
-	var active_rate := xr_frame_rate if xr_frame_rate > 0 else 144.0
-	var physics_rate := int(round(active_rate * physics_rate_multiplier))
-	print("StartXR: Setting physics rate to ", physics_rate)
-	Engine.physics_ticks_per_second = physics_rate
+	#var active_rate := xr_frame_rate if xr_frame_rate > 0 else 144.0
+	#var physics_rate := int(round(active_rate * physics_rate_multiplier))
+	#print("StartXR: Setting physics rate to ", physics_rate)
+	#Engine.physics_ticks_per_second = physics_rate
 
 
 # Find the closest value in the array to the target
