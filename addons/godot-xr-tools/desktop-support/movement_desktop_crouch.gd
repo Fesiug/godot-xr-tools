@@ -41,9 +41,7 @@ var _crouch_button_down : bool = false
 
 # Controller node
 @onready var xr_start_node = XRTools.find_xr_child(
-	XRTools.find_xr_ancestor(self,
-	"*Staging",
-	"XRToolsStaging"),"StartXR","Node")
+	get_tree().current_scene,"StartXR","Node")
 
 
 # Add support for is_xr_class on XRTools classes

@@ -72,9 +72,7 @@ var _flight_button : bool = false
 
 # Node references
 @onready var xr_start_node = XRTools.find_xr_child(
-	XRTools.find_xr_ancestor(self,
-	"*Staging",
-	"XRToolsStaging"),"StartXR","Node")
+	get_tree().current_scene,"StartXR","Node")
 @onready var _camera := XRHelpers.get_xr_camera(self)
 
 

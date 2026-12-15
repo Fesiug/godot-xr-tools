@@ -112,9 +112,7 @@ var _world_scale : float = 1.0
 
 # XRStart Node
 @onready var xr_start_node = XRTools.find_xr_child(
-	XRTools.find_xr_ancestor(self,
-	"*Staging",
-	"XRToolsStaging"),"StartXR","Node")
+	get_tree().current_scene,"StartXR","Node")
 
 ## Add support for is_xr_class on XRTools classes
 func is_xr_class(xr_name:  String) -> bool:

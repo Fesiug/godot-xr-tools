@@ -11,9 +11,7 @@ var _pointer_disabler := false
 var _last_xr_active := true
 # XRStart node
 @onready var xr_start_node = XRTools.find_xr_child(
-	XRTools.find_xr_ancestor(self,
-	"*Staging",
-	"XRToolsStaging"),"StartXR","Node")
+	get_tree().current_scene,"StartXR","Node")
 
 # Parent controller
 @onready var _controller : XRController3D = XRHelpers.get_xr_controller(self)
