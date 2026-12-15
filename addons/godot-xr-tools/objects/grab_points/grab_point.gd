@@ -9,11 +9,11 @@ extends Marker3D
 ## is grabbed from.
 
 
-# Signal emitted when the user presses the action button while holding this grab point
-signal action_pressed(pickable, grab_point)
+# Signal emitted when the user presses a button while holding this grab point
+signal action_pressed(pickable, grab_point, action_name)
 
-# Signal emitted when the user releases the action button while holding this grab point
-signal action_released(pickable, grab_point)
+# Signal emitted when the user releases a button while holding this grab point
+signal action_released(pickable, grab_point, action_name)
 
 
 ## If true, the grab point is enabled for grabbing
@@ -35,13 +35,13 @@ func _weight(grabber : Node3D, max : float = 1.0) -> float:
 	return max / (1.0 + distance)
 
 
-# action is called when user presses the action button while holding this grab point
-func action(pickable : XRToolsPickable):
+# action is called when user presses a button while holding this grab point
+func action(pickable : XRToolsPickable, p_button):
 	# let interested parties know
-	action_pressed.emit(pickable, self)
+	action_pressed.emit(pickable, self, p_button)
 
 
-# action_release is called when user releases the action button while holding this grab point
-func action_release(pickable : XRToolsPickable):
+# action_release is called when user releases a button while holding this grab point
+func action_release(pickable : XRToolsPickable, p_button):
 	# let interested parties know
-	action_released.emit(pickable, self)
+	action_released.emit(pickable, self, p_button)

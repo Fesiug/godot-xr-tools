@@ -138,7 +138,7 @@ func is_picked_up() -> bool:
 
 
 # Pickable Method: Gripper-actions can't occur on snap zones
-func action():
+func action(_p_button):
 	pass
 
 

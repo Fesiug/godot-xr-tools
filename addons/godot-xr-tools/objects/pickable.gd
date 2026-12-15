@@ -27,11 +27,11 @@ signal grabbed(pickable, by)
 # Signal emitted when this object is released (primary or secondary)
 signal released(pickable, by)
 
-# Signal emitted when the user presses the action button while holding this object
-signal action_pressed(pickable)
+# Signal emitted when the user presses a button while holding this object
+signal action_pressed(pickable, action_name)
 
-# Signal emitted when the user releases the action button while holding this object
-signal action_released(pickable)
+# Signal emitted when the user releases a button while holding this object
+signal action_released(pickable, action_name)
 
 # Signal emitted when the highlight state changes
 signal highlight_updated(pickable, enable)
@@ -172,46 +172,46 @@ func is_picked_up() -> bool:
 	return _grab_driver and _grab_driver.primary
 
 
-# action is called when user presses the action button while holding this object
-func action():
+# action is called when user presses a button while holding this object
+func action(p_button):
 	# let interested parties know
-	action_pressed.emit(self)
+	action_pressed.emit(self, p_button)
 
 
-func controller_action(controller : XRController3D):
+func controller_action(controller : XRController3D, p_button):
 	# Let the grab points know about the action
 	if (
 		_grab_driver.primary and _grab_driver.primary.point
 		and _grab_driver.primary.controller == controller
 	):
-		_grab_driver.primary.point.action(self)
+		_grab_driver.primary.point.action(self, p_button)
 
 	if (
 		_grab_driver.secondary and _grab_driver.secondary.point
 		and _grab_driver.secondary.controller == controller
 	):
-		_grab_driver.secondary.point.action(self)
+		_grab_driver.secondary.point.action(self, p_button)
 
 
-# action_release is called when user releases the action button while holding this object
-func action_release():
+# action_release is called when user releases a button while holding this object
+func action_release(p_button):
 	# let interested parties know
-	action_released.emit(self)
+	action_released.emit(self, p_button)
 
 
-func controller_action_release(controller : XRController3D):
+func controller_action_release(controller : XRController3D, p_button):
 	# Let the grab points know about the action release
 	if (
 		_grab_driver.primary and _grab_driver.primary.point
 		and _grab_driver.primary.controller == controller
 	):
-		_grab_driver.primary.point.action_release(self)
+		_grab_driver.primary.point.action_release(self, p_button)
 
 	if (
 		_grab_driver.secondary and _grab_driver.secondary.point
 		and _grab_driver.secondary.controller == controller
 	):
-		_grab_driver.secondary.point.action_release(self)
+		_grab_driver.secondary.point.action_release(self, p_button)
 
 
 ## This method requests highlighting of the [XRToolsPickable].

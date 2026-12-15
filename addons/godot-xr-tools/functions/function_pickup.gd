@@ -41,9 +41,6 @@ class CopiedCollision extends RefCounted:
 ## Grip controller axis
 @export var pickup_axis_action : String = "grip"
 
-## Action controller button
-@export var action_button_action : String = "trigger_click"
-
 ## Grab distance
 @export var grab_distance : float = 0.3: set = _set_grab_distance
 
@@ -492,21 +489,21 @@ func _remove_copied_collisions():
 
 
 func _on_button_pressed(p_button) -> void:
-	if p_button == action_button_action and is_instance_valid(picked_up_object):
+	if is_instance_valid(picked_up_object):
 		if picked_up_object.has_method("action"):
-			picked_up_object.action()
+			picked_up_object.action(p_button)
 
 		if picked_up_object.has_method("controller_action"):
-			picked_up_object.controller_action(_controller)
+			picked_up_object.controller_action(_controller, p_button)
 
 
 func _on_button_released(p_button) -> void:
-	if p_button == action_button_action and is_instance_valid(picked_up_object):
+	if is_instance_valid(picked_up_object):
 		if picked_up_object.has_method("action_release"):
-			picked_up_object.action_release()
+			picked_up_object.action_release(p_button)
 
 		if picked_up_object.has_method("controller_action_release"):
-			picked_up_object.controller_action_release(_controller)
+			picked_up_object.controller_action_release(_controller, p_button)
 
 
 func _on_grip_pressed() -> void:

@@ -49,8 +49,8 @@ func can_pick_up(_by: Node3D) -> bool:
 	return true
 
 
-# Called by XRToolsFunctionPickup when user presses the action button while holding this object
-func action():
+# Called by XRToolsFunctionPickup when user presses a button while holding this object
+func action(_p_button):
 	pass
 
 
