@@ -38,8 +38,10 @@ class CopiedCollision extends RefCounted:
 ## Pickup enabled property
 @export var enabled : bool = true
 
-## Grip controller axis
-@export var pickup_axis_action : String = "grip"
+# Grip controller axis
+#@export var pickup_axis_action : String = "grip"
+## Grip controller button
+@export var pickup_bool_action : String = "pickup"
 
 ## Grab distance
 @export var grab_distance : float = 0.3: set = _set_grab_distance
@@ -87,8 +89,8 @@ var _active_copied_collisions : Array[CopiedCollision]
 ## Collision hand (if applicable)
 @onready var _collision_hand : XRToolsCollisionHand
 
-## Grip threshold (from configuration)
-@onready var _grip_threshold : float = XRTools.get_grip_threshold()
+# Grip threshold (from configuration)
+#@onready var _grip_threshold : float = XRTools.get_grip_threshold()
 
 
 # Add support for is_xr_class on XRTools classes
@@ -179,13 +181,21 @@ func _process(delta):
 		return
 
 	# Handle our grip
-	var grip_value = _controller.get_float(pickup_axis_action)
-	if (grip_pressed and grip_value < (_grip_threshold - 0.1)):
+	var grip_bool = _controller.is_button_pressed(pickup_bool_action)
+	if grip_pressed and not grip_bool:
 		grip_pressed = false
 		_on_grip_release()
-	elif (!grip_pressed and grip_value > (_grip_threshold + 0.1)):
+	elif not grip_pressed and grip_bool:
 		grip_pressed = true
 		_on_grip_pressed()
+
+	#var grip_value = _controller.get_float(pickup_axis_action)
+	#if (grip_pressed and grip_value < (_grip_threshold - 0.1)):
+	#	grip_pressed = false
+	#	_on_grip_release()
+	#elif (!grip_pressed and grip_value > (_grip_threshold + 0.1)):
+	#	grip_pressed = true
+	#	_on_grip_pressed()
 
 	# Calculate average velocity
 	if is_instance_valid(picked_up_object) and picked_up_object.is_picked_up():
