@@ -178,7 +178,7 @@ func _physics_process(_delta: float) -> void:
 
 	# Move to target
 	var target_transform : Transform3D
-	if _target is XRToolsGrabPointHand:
+	if _target is XRToolsGrabPoint:
 		target_transform = _target.get_palm_transform(true)
 		if hand_offset_mode != 4:
 			target_transform = target_transform * XRTools.get_palm_offset(hand_offset_mode, _controller).inverse()

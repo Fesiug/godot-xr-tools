@@ -108,18 +108,14 @@ func set_grab_point(p_point : XRToolsGrabPoint) -> void:
 
 	# Update the grab point
 	point = p_point
-	hand_point = point as XRToolsGrabPointHand
 
 	# Update the transform
 	if point:
 		# Get our adjusted grab point (palm position)
 		transform = p_point.get_palm_transform()
-
-	# Apply the new hand grab-point settings
-	if hand_point:
-		drive_position = hand_point.drive_position
-		drive_angle = hand_point.drive_angle
-		drive_aim = hand_point.drive_aim
+		drive_position = point.drive_position
+		drive_angle = point.drive_angle
+		drive_aim = point.drive_aim
 
 	# Apply any pose overrides
 	if _arrived:

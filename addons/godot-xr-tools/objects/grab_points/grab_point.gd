@@ -15,6 +15,8 @@ signal action_pressed(pickable, grab_point, action_name)
 # Signal emitted when the user releases a button while holding this grab point
 signal action_released(pickable, grab_point, action_name)
 
+## If it exists, the object will pivot around here
+@export var palm_position: Node3D
 
 ## If true, the grab point is enabled for grabbing
 @export var enabled : bool = true
@@ -56,4 +58,7 @@ func action_release(pickable : XRToolsPickable, p_button):
 
 # need this on all grab points
 func get_palm_transform(global : bool = false) -> Transform3D:
+	if palm_position:
+		return palm_position.global_transform if global else palm_position.transform
+
 	return global_transform if global else transform
