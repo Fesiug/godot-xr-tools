@@ -60,13 +60,9 @@ func _init(
 	# Set the point
 	what = p_what
 	point = p_point
-	hand_point = p_point as XRToolsGrabPointHand
 
 	# Calculate the grab transform
-	if hand_point:
-		# Get our adjusted grab point (palm position)
-		transform = hand_point.get_palm_transform()
-	elif point:
+	if point:
 		transform = point.transform
 	elif p_precise:
 		transform = p_what.global_transform.affine_inverse() * by.global_transform
@@ -74,10 +70,10 @@ func _init(
 		transform = Transform3D.IDENTITY
 
 	# Set the drive parameters
-	if hand_point:
-		drive_position = hand_point.drive_position
-		drive_angle = hand_point.drive_angle
-		drive_aim = hand_point.drive_aim
+	if point:
+		drive_position = point.drive_position
+		drive_angle = point.drive_angle
+		drive_aim = point.drive_aim
 
 	# Apply collision exceptions
 	if collision_hand:

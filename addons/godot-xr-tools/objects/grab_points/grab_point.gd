@@ -19,6 +19,14 @@ signal action_released(pickable, grab_point, action_name)
 ## If true, the grab point is enabled for grabbing
 @export var enabled : bool = true
 
+## How much this grab-point drives the position
+@export var drive_position : float = 1.0
+
+## How much this grab-point drives the angle
+@export var drive_angle : float = 1.0
+
+## How much this grab-point drives the aim
+@export var drive_aim : float = 0.0
 
 ## Evaluate fitness of the proposed grab, with 0.0 for not allowed.
 func can_grab(grabber : Node3D, _current : XRToolsGrabPoint) -> float:
@@ -45,3 +53,7 @@ func action(pickable : XRToolsPickable, p_button):
 func action_release(pickable : XRToolsPickable, p_button):
 	# let interested parties know
 	action_released.emit(pickable, self, p_button)
+
+# need this on all grab points
+func get_palm_transform(global : bool = false) -> Transform3D:
+	return global_transform if global else transform

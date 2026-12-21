@@ -55,15 +55,6 @@ const RIGHT_HAND_PATH := "res://addons/godot-xr-tools/hands/scenes/lowpoly/right
 ## If true, the hand is shown in the editor
 @export var editor_preview_mode : PreviewMode = PreviewMode.CLOSED: set = _set_editor_preview_mode
 
-## How much this grab-point drives the position
-@export var drive_position : float = 1.0
-
-## How much this grab-point drives the angle
-@export var drive_angle : float = 1.0
-
-## How much this grab-point drives the aim
-@export var drive_aim : float = 0.0
-
 ## Hand to use for editor preview
 var _editor_preview_hand : XRToolsHand
 
