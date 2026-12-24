@@ -16,13 +16,6 @@ enum Hand {
 	RIGHT,	## Right hand
 }
 
-## Grab mode for this grab point
-enum Mode {
-	GENERAL,	## General grab point
-	PRIMARY,	## Primary-hand grab point
-	SECONDARY	## Secondary-hand grab point
-}
-
 ## Hand preview option
 enum PreviewMode {
 	CLOSED,	## Preview hand closed
@@ -42,9 +35,6 @@ const RIGHT_HAND_PATH := "res://addons/godot-xr-tools/hands/scenes/lowpoly/right
 
 ## Which hand this grab point is for
 @export var hand : Hand: set = _set_hand
-
-## Hand grab mode
-@export var mode : Mode = Mode.GENERAL
 
 ## Snap the hand mesh to the grab-point
 @export var snap_hand : bool = true
@@ -192,7 +182,7 @@ func _is_correct_hand(grabber : Node3D) -> bool:
 # Test if hand grab is permitted
 func _is_valid_hand_grab(current : XRToolsGrabPoint) -> bool:
 	# Not a valid hand grab if currently held by something other than a hand
-	var current_hand := current as XRToolsGrabPointHand
+	var current_hand := current as XRToolsGrabPoint
 	if current and not current_hand:
 		return false
 

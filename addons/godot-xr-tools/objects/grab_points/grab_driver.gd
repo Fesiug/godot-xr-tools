@@ -105,7 +105,7 @@ func _physics_process(delta : float) -> void:
 ## Set the secondary grab point
 func add_grab(p_grab : Grab) -> void:
 	# Set the secondary grab
-	if p_grab.hand_point and p_grab.hand_point.mode == XRToolsGrabPointHand.Mode.PRIMARY:
+	if p_grab.hand_point and p_grab.hand_point.mode == XRToolsGrabPoint.Mode.PRIMARY:
 		print_verbose("%s> new primary grab %s" % [target.name, p_grab.by.name])
 		secondary = primary
 		primary = p_grab

@@ -346,7 +346,7 @@ func let_go(by: Node3D, p_linear_velocity: Vector3, p_angular_velocity: Vector3)
 		# Test if we need to swap grab-points
 		if is_instance_valid(_grab_driver.primary.hand_point):
 			# Verify the current primary grab point is a valid primary grab point
-			if _grab_driver.primary.hand_point.mode != XRToolsGrabPointHand.Mode.SECONDARY:
+			if _grab_driver.primary.hand_point.mode != XRToolsGrabPoint.Mode.SECONDARY:
 				return
 
 			# Find a more suitable grab-point

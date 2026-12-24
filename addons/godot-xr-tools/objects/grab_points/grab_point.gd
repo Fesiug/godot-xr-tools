@@ -9,6 +9,13 @@ extends Marker3D
 ## is grabbed from.
 
 
+## Grab mode for this grab point
+enum Mode {
+	GENERAL,	## General grab point
+	PRIMARY,	## Primary-hand grab point
+	SECONDARY	## Secondary-hand grab point
+}
+
 # Signal emitted when the user presses a button while holding this grab point
 signal action_pressed(pickable, grab_point, action_name)
 
@@ -20,6 +27,9 @@ signal action_released(pickable, grab_point, action_name)
 
 ## If true, the grab point is enabled for grabbing
 @export var enabled : bool = true
+
+## Hand grab mode
+@export var mode : Mode = Mode.GENERAL
 
 ## How much this grab-point drives the position
 @export var drive_position : float = 1.0
@@ -35,8 +45,14 @@ func can_grab(grabber : Node3D, _current : XRToolsGrabPoint) -> float:
 	if not enabled:
 		return 0.0
 
+	# Get the distance-weighted fitness in the range (0.0 - 0.5], but boost
+	# to [0.5 - 1.0] for valid "specific" grabs.
+	var fitness := _weight(grabber, 0.5)
+	if mode != Mode.GENERAL:
+		fitness += 0.5
+
 	# Return the distance-weighted fitness
-	return _weight(grabber)
+	return fitness
 
 
 # Return a distance-weighted fitness weight in the range (0.0 - max]
